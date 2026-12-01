@@ -1,0 +1,300 @@
+{
+  "_안내": "아래는 예시입니다. 실제 제품 스택/공정에 맞게 직접 수정하세요. core_element/shell_elements가 있으면 [구조 분할] 탭의 '레시피 실행'(코어별 CD + 둘레 shell 두께 + 이상 비교)을 쓸 수 있습니다.",
+  "NS 게이트 (HK/MG)": {
+    "elements": [
+      "Si",
+      "Hf",
+      "Ti",
+      "W"
+    ],
+    "nuisance": [
+      "Cu"
+    ],
+    "note": "Hf/Ta/W는 L선 사용(기본). N, O, Al, La 등 저에너지는 정성만.",
+    "core": {
+      "element": "Si",
+      "min_area_px": 100
+    },
+    "shell": [
+      "Hf",
+      "Ti"
+    ],
+    "allowed_extra": [
+      "Cu",
+      "Ga"
+    ],
+    "checks": [
+      {
+        "name": "NS 코어 개수",
+        "type": "count",
+        "min": 3
+      },
+      {
+        "name": "NS 두께(짧은 변) 편차 CV",
+        "type": "cd_cv",
+        "measure": "minor",
+        "max_cv": 10
+      },
+      {
+        "name": "NS 폭(긴 변) 편차 CV",
+        "type": "cd_cv",
+        "measure": "major",
+        "max_cv": 10
+      },
+      {
+        "name": "Hf shell 두께",
+        "type": "shell_thickness",
+        "element": "Hf",
+        "min": 0.5,
+        "max": 2.0
+      },
+      {
+        "name": "Ti shell 두께",
+        "type": "shell_thickness",
+        "element": "Ti",
+        "min": 0.5,
+        "max": 2.0
+      },
+      {
+        "name": "Hf shell 둘레 균일도 CV",
+        "type": "shell_cv",
+        "element": "Hf",
+        "max_cv": 20
+      },
+      {
+        "name": "Ti shell 둘레 균일도 CV",
+        "type": "shell_cv",
+        "element": "Ti",
+        "max_cv": 20
+      },
+      {
+        "name": "Hf shell NS간 편차 CV",
+        "type": "core_to_core",
+        "element": "Hf",
+        "max_cv": 15
+      },
+      {
+        "name": "예상 밖 국소 원소 없음",
+        "type": "forbidden_localized"
+      },
+      {
+        "name": "반복 구조 이상 후보 없음",
+        "type": "outliers",
+        "max": 0
+      }
+    ],
+    "core_element": "Si",
+    "shell_elements": [
+      "Hf",
+      "Ti"
+    ],
+    "tag": "NS_gate"
+  },
+  "S/D 에피 + 컨택": {
+    "elements": [
+      "Si",
+      "Ge",
+      "P",
+      "Ti",
+      "Co",
+      "W"
+    ],
+    "nuisance": [
+      "Cu"
+    ],
+    "note": "P Kα는 Zr L/Pt M과 근접. B는 EDS 검출 어려움.",
+    "core": {
+      "element": "Ge",
+      "min_area_px": 100
+    },
+    "shell": [
+      "Ti"
+    ],
+    "allowed_extra": [
+      "Cu",
+      "Ga"
+    ],
+    "checks": [
+      {
+        "name": "에피 영역 개수",
+        "type": "count",
+        "min": 2
+      },
+      {
+        "name": "에피 크기(짧은 변) 편차 CV",
+        "type": "cd_cv",
+        "measure": "minor",
+        "max_cv": 10
+      },
+      {
+        "name": "예상 밖 국소 원소 없음",
+        "type": "forbidden_localized"
+      },
+      {
+        "name": "반복 구조 이상 후보 없음",
+        "type": "outliers",
+        "max": 0
+      }
+    ]
+  },
+  "컨택/비아 메탈": {
+    "elements": [
+      "Si",
+      "Ti",
+      "Ta",
+      "Co",
+      "Ru",
+      "W"
+    ],
+    "nuisance": [
+      "Cu"
+    ],
+    "note": "Ta L(8.15)과 Cu K(8.05) 근접: 중첩 경고 확인. Ru L(2.56)은 Cl K와 근접. 레시피의 코어 원소(W)는 충진 금속(Co, Ru 등)에 맞게 수정.",
+    "core": {
+      "element": "W",
+      "min_area_px": 100
+    },
+    "shell": [
+      "Ti",
+      "Ta"
+    ],
+    "allowed_extra": [
+      "Ga"
+    ],
+    "checks": [
+      {
+        "name": "충진 메탈 영역 개수",
+        "type": "count",
+        "min": 2
+      },
+      {
+        "name": "선폭(짧은 변) 편차 CV",
+        "type": "cd_cv",
+        "measure": "minor",
+        "max_cv": 10
+      },
+      {
+        "name": "liner(Ti) 두께",
+        "type": "shell_thickness",
+        "element": "Ti",
+        "min": 0.5,
+        "max": 3.0
+      },
+      {
+        "name": "liner(Ti) 둘레 균일도 CV",
+        "type": "shell_cv",
+        "element": "Ti",
+        "max_cv": 25
+      },
+      {
+        "name": "예상 밖 국소 원소 없음",
+        "type": "forbidden_localized"
+      },
+      {
+        "name": "반복 구조 이상 후보 없음",
+        "type": "outliers",
+        "max": 0
+      }
+    ],
+    "core_element": "W",
+    "shell_elements": [
+      "Ti",
+      "Ta"
+    ],
+    "tag": "contact_via"
+  },
+  "BEOL Cu 배선": {
+    "elements": [
+      "Si",
+      "Cu",
+      "Ta",
+      "Co",
+      "Ru"
+    ],
+    "nuisance": [],
+    "note": "Cu를 실제 정량 대상으로 쓰므로 nuisance에서 제외. Ta L과 Cu K 중첩 주의.",
+    "core": {
+      "element": "Cu",
+      "min_area_px": 100
+    },
+    "shell": [
+      "Ta",
+      "Co"
+    ],
+    "allowed_extra": [
+      "Ga"
+    ],
+    "checks": [
+      {
+        "name": "Cu 배선 개수",
+        "type": "count",
+        "min": 2
+      },
+      {
+        "name": "선폭(짧은 변) 편차 CV",
+        "type": "cd_cv",
+        "measure": "minor",
+        "max_cv": 10
+      },
+      {
+        "name": "barrier(Ta) 두께",
+        "type": "shell_thickness",
+        "element": "Ta",
+        "min": 0.5,
+        "max": 3.0
+      },
+      {
+        "name": "barrier(Ta) 둘레 균일도 CV",
+        "type": "shell_cv",
+        "element": "Ta",
+        "max_cv": 25
+      },
+      {
+        "name": "예상 밖 국소 원소 없음",
+        "type": "forbidden_localized"
+      },
+      {
+        "name": "반복 구조 이상 후보 없음",
+        "type": "outliers",
+        "max": 0
+      }
+    ],
+    "core_element": "Cu",
+    "shell_elements": [
+      "Ta",
+      "Co"
+    ],
+    "tag": "BEOL_Cu"
+  },
+  "GaN / 파워소자": {
+    "elements": [
+      "Ga",
+      "Al",
+      "In",
+      "Si"
+    ],
+    "nuisance": [
+      "Cu"
+    ],
+    "note": "FIB Ga와 시료 Ga 구분 필요: Ga 신호의 분포(박편 전체 vs 층)를 확인.",
+    "core": {
+      "element": "Ga",
+      "min_area_px": 100
+    },
+    "shell": [],
+    "allowed_extra": [
+      "Cu"
+    ],
+    "checks": [
+      {
+        "name": "예상 밖 국소 원소 없음",
+        "type": "forbidden_localized"
+      },
+      {
+        "name": "반복 구조 이상 후보 없음",
+        "type": "outliers",
+        "max": 0
+      }
+    ]
+  }
+}
